@@ -79,7 +79,7 @@ function table.unconcat(str)
     end
     return unconcated
 end
-function string.multibyte(tab,conversion)
+function table.multibyte(tab,conversion)
     local output = {}
     for i,v in pairs(tab)do
         if(typeof(v)=="string")then
@@ -91,6 +91,23 @@ function string.multibyte(tab,conversion)
                 output[i] = char
             end
         end
+    end
+    return output
+end
+function string.multibyte(str,conversion,concat)
+    local output = {}
+    for i=1,#str do
+        local char = str:sub(i,i)
+        if(not conversion)then
+            char = string.byte(char)
+            output[i] = char
+        else
+            char = "\\"..string.byte(char)
+            output[i] = char
+        end
+    end
+    if(concat==true)then
+        return table.concat(output)
     end
     return output
 end
@@ -511,7 +528,25 @@ function table.unpackv2(...)
     SetDisasmState(false)
 	return decompiled
 end
-
+function lua_breakdown(t,method)
+    local output = {}
+    local function Breakdown(t)
+        for i,v in pairs(t)do
+            output[i] = v
+            if(typeof(v)=="table")then
+                output[i] = v
+                Breakdown(v)
+            end
+        end
+    end
+    Breakdown(t)
+    if(method)then
+        for i,v in pairs(output)do
+            method(v)
+        end
+    end
+    return output
+end
 function unpackv2(...)
     return table.unpackv2(...)
 end
