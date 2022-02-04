@@ -234,8 +234,21 @@ static int wait(lua_State* L) {
     }
     return 0;
 }
+double Ticked = 0;
+int StartTick() {
+    while (true) {
+        Sleep(100);
+        Ticked = Ticked + .1;
+    }
+}
+static int tick(lua_State* L) {
+    lua_pushnumber(L, Ticked);
+    return 1;
+}
 int main()
 {
+    std::thread CreateTick(StartTick);
+
     lua_State* L = luaL_newstate();
     luaL_openlibs(L);
     std::cout << "Lua Output: \n\n";
@@ -258,6 +271,9 @@ int main()
     lua_pushcfunction(L, LUA_HOOK);
     lua_setglobal(L, "LUA_HOOK");
 
+    lua_pushcfunction(L, tick);
+    lua_setglobal(L, "tick");
+
     if (CheckLua(L, luaL_dofile(L, "LuaPreDefined.lua"))) {
 
     }
@@ -270,5 +286,6 @@ int main()
     }
     std::system("pause");
     lua_close(L);
+    CreateTick.detach();
     return 0;
 }

@@ -148,8 +148,133 @@ function lua:deserialize(str_or_table,concatted_or_raw,do_what)
     end
     return output
 end
-function serialize()
-    
+function invertTable(tbl)
+    local intbl = {}
+    for k,v in pairs(tbl) do
+        intbl[v] = k
+    end
+    return intbl
+end
+local chars = {
+    VhDbkjy92 = "a",
+    FLk28S = "b",
+    nCVjS2 = "c",
+    VkjDHU2 = "d",
+    vNL389 = "e",
+    kponguu = "f",
+    S5627rD = "g",
+    kioDy37 = "h",
+    lOooik8 = "i",
+    jhCNSk2 = "j",
+    lpomoI = "k",
+    kDHUWI2 = "l",
+    AQREw16 = "m",
+    BJKNFTK2 = "n",
+    LFJKIO3 = "o",
+    lpOIPP2 = "p",
+    AZXAwq1 = "q",
+    NVNBEw2 = "r",
+    LJBKLJW32 = "s",
+    SVHJhjGEU2 = "t",
+    GDhbu21 = "u",
+    ZVVSQANMhj13 = "v",
+    XSAHJru3g2ioW = "w",
+    CJHDGEWUy2781 = "x",
+    LGIureitg4o83 = "y",
+    XBHJWFDGWQYtf2671 = "z",
+    hhIKUDHUWY7i2 = "A",
+    ncJKFHJy7843r = "B",
+    pCPIPOIOuO2 = "C",
+    ZCFGQADSe5E2 = "D",
+    nvJKFHWIUFYCSIOD92 = "E",
+    PPOIPOPOUIehi2 = "F",
+    mMNNCHSGJK = "G",
+    XVGHFDQRTEWRY227887 = "H",
+    tYSUTUYYUncwq = "I",
+    opIPOIODWI = "J",
+    cVDvgvhvgDWJ = "K",
+    lPOIPIoXNJKA = "L",
+    XvxCFGSCfgA = "M",
+    bVVCVGH2 = "N",
+    LolMissedOne = "O",
+    iIOoOEOPWEI = "P",
+    kISWUHHukduw = "Q",
+    jHHdbDHJbh = "R",
+    ZAsguGSYuq1 = "S",
+    llIOjioJFUIt = "T",
+    YHDFYUUHWUhui = "U",
+    BJHBWHdbywudyui2 = "V",
+    poODdiohwawhpo = "W",
+    iufeuifhuYfE34 = "X",
+    xvHGVGHWVj10 = "Y",
+    l23BHDJgfk = "Z",
+    QUIWtiw273 = " ",
+    VJHDWHk210 = "1",
+    KOKBKRIu89 = "2",
+    BJHDBWJHg67 = "3",
+    ZFGXCcdfcgwhvh2y = "4",
+    KJNLRJHIjiflfejwui = "5",
+    oIFIuuYREy78 = "6",
+    FDgDGgyududuk2 = "7",
+    POOoppOIOI = "8",
+    UYE5t62 = "9",
+    ZvXVhjsgGYUSTui = "0",
+    cbjkDGJHEWUiey2789BHD = "!",
+    CJWGdjkJHKAgygei2 = "@",
+    IIDHUWIHiudhCm = "#",
+    CvSJFNlkKLOo39 = "$",
+    uIUNDJbxxAAq = "%",
+    AAYEyuyuXBUISUp1p28 = "^",
+    CfDFHYEudnQAAwoeo = "&",
+    oOiEIEDHUbCK = "*",
+    LlOlOSKDJKIQjl1293s = "(",
+    poEPODIPcJHbhjqxS = ")",
+    jCJSzmZNxhS = "-",
+    iIEockScSoe3 = "_",
+    SfxVAjwo2 = "=",
+    cBDHWJ2495d = "+",
+    CBHJDBk24uiDl = "[",
+    hFGgdUHJ45 = "]",
+    pOodNJSBHkj2 = "\\",
+    ZvGHVSDHGVjh = "|",
+    CJBSJHHJB2qbjkheh2k = "\"",
+    vcJHDbvjdg3bjkghKD = "/",
+    cnbBJKDHKKHj2iku002 = "?",
+    yEYUuEUbhJBSZHQKQ = "{",
+    XvcFDf2jr889 = "}",
+    gDHhDG2221uiy7 = ";",
+    yUEuu289SghFQTfvhxC = ":",
+    ZrWeWEwrqrw764327gDG = "`",
+    CFDFDFEtduHHDhfu32j = "~",
+    cHARy3h4hui3 = "'",
+    chDGUYe390jnhS = ".",
+    pOdjOIoi3 = "<",
+    kVJJ22d = ">",
+    lKkoDK136 = ",",
+    bCJHBJHKSYgiu26iDb = "\n",
+}
+local invertedChars = invertTable(chars)
+function serialize(str)
+    local output = ""
+    for i=1,#str do
+        local char = str:sub(i,i)
+        output = output..(invertedChars[char] or "QUIWtiw273")
+    end
+    return output
+end
+function deserialize(str)
+    local output = ""
+    while (str ~= "") do
+        for k,v in pairs(chars) do
+            local chunk = str:sub(1, #k)
+            if(chars[chunk]~=nil)then
+                output = output .. chars[chunk]
+                str = str:sub(#chunk + 1, #str)
+                break
+            end
+        end
+    end
+    return output
 end
 function console.log(...)
     return print(...)
@@ -361,8 +486,15 @@ function unpack(...)
     return table.unpack(...)
 end
 function debug.dumpfunction(f,...)
+    local Index = 1
     local ActualOldEnv = _ENV
     local dumped = {}
+    setmetatable(dumped,{
+        __call = (function(value)
+            dumped[Index] = value
+            Index = Index + 1
+        end)
+    })
     local oldtableconcat = table.concat
     local oldstringbyte = string.byte
     local oldstringsub = string.sub
@@ -375,49 +507,59 @@ function debug.dumpfunction(f,...)
     local oldgetfenv = getfenv
     local oldsetfenv = setfenv
     local oldbyte = byte
+    local oldtonumber = tonumber
+    local oldtostring = tostring
     local oldenv = _ENV
     oldenv.table.concat = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldtableconcat(...)
     end)
+    oldenv.tonumber = (function(...)
+        dumped(...)
+        return oldtonumber(...)
+    end)
+    oldenv.tostring = (function(...)
+        dumped(...)
+        return oldtostring(...)
+    end)
     oldenv.string.byte = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldstringbyte(...)
     end)
     oldenv.string.sub = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldstringsub(...)
     end)
     oldenv.select = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldselect(...)
     end)
     oldenv.string.char = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldstringchar(...)
     end)
     oldenv.type = (function(...)
-        dumped[tostring(...)] = (...)
+        dumped(...)
         return oldtype(...)
     end)
     oldenv.unpack = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldunpack(...)
     end)
     oldenv.setmetatable = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldsetmetatable(...)
     end)
     oldenv.getfenv = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldgetfenv(...)
     end)
     oldenv.setfenv = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return oldsetfenv(...)
     end)
     oldenv.byte = (function(...)
-        dumped[...] = (...)
+        dumped(...)
         return byte(...)
     end)
     local args = ...
@@ -599,20 +741,29 @@ function disassemblerinfo()
     return true
 end
 local oldloadstring = loadstring
+local function secure_loadstring(code)
+    local s,e = pcall(function()
+        local try = deserialize(code)
+        oldloadstring(try)
+    end)
+    if(e)then
+        return oldloadstring(code)
+    end
+end
 function loadstring(...)
     function BackendOptional(string)
         if(typeof(string)=="string")then
-            oldloadstring(string)
+            secure_loadstring(string)
         else
             Error("loadstring custom backend requires a string to operate")
         end
     end
     if(typeof(...)=="string")then
-        oldloadstring(...)
+        secure_loadstring(...)
     else
         Error("loadstring requires a string to operate")
     end
-    return BackendOptional
+    return ...
 end
 function executescript(f1,f2)
     if(f2==nil)then
